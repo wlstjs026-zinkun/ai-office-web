@@ -488,7 +488,7 @@ function hhmm(iso) {
   if (!iso) return "";
   const d = new Date(iso);
   if (isNaN(d.getTime())) return "";
-  return d.toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit" });
+  return d.toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit", hour12: false });
 }
 function dayLabel(iso) {
   const d = new Date(iso);
@@ -741,7 +741,7 @@ async function refresh(showSpin) {
     updateTabBadge();
     setStatus(state.pending ? "wait" : "ok",
       (state.pending ? "답변 대기 " + state.pending + " · " : "동기화됨 · ") +
-      new Date().toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit" }));
+      new Date().toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit", hour12: false }));
   } catch (e) {
     if (String(e.message) === "unauthorized") { /* logout 처리됨 */ }
     else if (e.name === "AbortError") setStatus("offline", "응답 없음 · 다시 시도할게요");
