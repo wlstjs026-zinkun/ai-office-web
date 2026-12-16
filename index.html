@@ -296,9 +296,14 @@
     line-height: 1.4;
     resize: none;
     overflow-y: auto;
+    scrollbar-width: none;
     -webkit-appearance: none; appearance: none;
   }
   #input:focus { outline: none; border-color: #c9cdd5; background: #fff; }
+  #input::-webkit-scrollbar { width: 0; height: 0; }
+  .feed::-webkit-scrollbar { width: 8px; }
+  .feed::-webkit-scrollbar-thumb { background: #cfd3da; border-radius: 8px; }
+  .feed::-webkit-scrollbar-track { background: transparent; }
   .send {
     flex: none; width: 44px; height: 44px; border-radius: 50%;
     background: var(--me); color: #1d2126;
