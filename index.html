@@ -634,15 +634,14 @@ function renderRoom(items) {
     for (const i of g) {
       const sp = speaker(i.source);
       const turnNo = i.turn_index ? `${i.turn_index}턴` : "";
-      if (i.turn_index === 1) {
-        push(msgHTML("me", "나", "", topicOnly(i), i.created_at));
-      } else {
+      if (i.turn_index !== 1) {
+        // 1턴 주제는 위 회의 카드가 이미 보여준다
         push(`<div class="mturn">${esc(turnNo)} · ${esc(sp.name)}에게 전달</div>`);
       }
       if (i.status === "done") {
-        push(msgHTML(sp.cls, sp.av, sp.name, i.reply, i.replied_at, i.turn_index > 1 ? turnNo : ""));
+        push(msgHTML(sp.cls, sp.av, sp.name, i.reply, i.replied_at, turnNo));
       } else {
-        push(pendingHTML(sp.name, i.created_at, i.turn_index > 1 ? `${turnNo} 답변 준비 중` : "답변 준비 중"));
+        push(pendingHTML(sp.name, i.created_at, i.turn_index > 1 ? turnNo + " 답변 준비 중" : "답변 준비 중"));
       }
     }
   }
