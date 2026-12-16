@@ -788,6 +788,7 @@ function setTab(next) {
   state.stick = true;
   lastSig = "";
   render();
+  refresh(false);   // 탭을 바꾸면 바로 최신 피드를 받아온다
 }
 
 /* ---------------------------------------------------------------- 입력 */
