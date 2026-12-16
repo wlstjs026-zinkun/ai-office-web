@@ -199,7 +199,7 @@
   .msg .col { min-width: 0; max-width: calc(100% - 42px); display: flex; flex-direction: column; }
   .msg.me .col { align-items: flex-end; }
   .msg .who { font-size: 11.5px; color: #6f7580; margin: 1px 0 3px 2px; font-weight: 600; }
-  .msg .who .turnno { color: #a3a9b3; font-weight: 500; margin-left: 4px; }
+  .msg .who .turnno { color: #a3a9b3; font-weight: 500; margin-left: 6px; }
   .line { display: flex; align-items: flex-end; gap: 6px; min-width: 0; }
   .msg.me .line { flex-direction: row-reverse; }
   .bubble {
@@ -515,7 +515,7 @@ function itemSig(i) {
 /* ---------------------------------------------------------------- 말풍선 HTML */
 function msgHTML(role, av, name, text, iso, turnno) {
   const who = (name || turnno)
-    ? `<div class="who">${esc(name)}${turnno ? `<span class="turnno">${esc(turnno)}</span>` : ""}</div>`
+    ? `<div class="who">${esc(name)}${turnno ? `<span class="turnno">· ${esc(turnno)}</span>` : ""}</div>`
     : "";
   const avatar = av ? `<div class="avatar ${role}">${av}</div>` : "";
   return `<div class="msg ${role}">${avatar}<div class="col">${who}
